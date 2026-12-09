@@ -7,3 +7,5 @@ build/
 *.dex
 .idea/
 local.properties
+
+.DS_Store
