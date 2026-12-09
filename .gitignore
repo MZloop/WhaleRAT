@@ -1,0 +1,9 @@
+
+# Android / Gradle build & cache files
+build/
+.gradle/
+*.apk
+*.ap_
+*.dex
+.idea/
+local.properties
