@@ -1,20 +1,7 @@
-# 🎭 Fiend | The Pussy RAT Framework
 
-<p align="center">
-  <img src="https://iili.io/Bu5eNzF.jpg" alt="Fiend Banner" width="600">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Security-Advanced-red?style=for-the-badge&logo=target" alt="Security">
-  <img src="https://img.shields.io/badge/Platform-Android-brightgreen?style=for-the-badge&logo=android" alt="Platform">
-  <img src="https://img.shields.io/badge/Language-Kotlin%20%7C%20NodeJS-blue?style=for-the-badge" alt="Languages">
-  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status">
-</p>
-
----
 
 ## 1. Executive Summary
-**Fiend (Pussy RAT)** is an end-to-end Remote Access Trojan framework designed for security researchers and educational analysis. It provides a complete pipeline for remote Android surveillance, consisting of a high-persistence **surveillance agent (APK)** and a versatile **Command & Control (C2) infrastructure**. 
+**Whale RAT** is an end-to-end Remote Access Trojan framework designed for security researchers and educational analysis. It provides a complete pipeline for remote Android surveillance, consisting of a high-persistence **surveillance agent (APK)** and a versatile **Command & Control (C2) infrastructure**. 
 
 This project solves the challenge of maintaining long-term background persistence on modern Android versions while providing real-time exfiltration of sensitive data like SMS, location, live camera streams, and keylogged inputs.
 
