@@ -38,11 +38,6 @@
 <a href="http://cdn.zidhuxd.com/whaleratdemo.mp4" target="_blank">
   <img src="https://img.shields.io/badge/▶_PLAY_FULL_DEMO_(WITH_SOUND)-c0392b?style=for-the-badge&logo=youtube&logoColor=white" alt="Play Full Demo Video with Sound"/>
 </a>
-
-<p align="center">
-  <sub>🔊 Click the preview container or the button above to watch the full demo with audio (1:39)</sub>
-</p>
-
 </div>
 
 ---
@@ -77,97 +72,19 @@
 
 ---
 
-<details>
-<summary>🏗️ Architecture</summary>
 
 <br>
 
-```
-┌─────────────────────────────────────┐
-│          Android Device (APK)        │
-│  Outbound WebSocket  ──────────────► │
-└─────────────────────────────────────┘
-                                        │
-                               ┌────────▼──────────────────────┐
-                               │   WhaleRAT Server (Node.js)    │
-                               │                                │
-                               │  ┌─────────┐  ┌────────────┐  │
-                               │  │ Express │  │  WS Server │  │
-                               │  │  HTTP   │  │  (device)  │  │
-                               │  └────┬────┘  └─────┬──────┘  │
-                               │       │              │          │
-                               │  ┌────▼──────────────▼──────┐  │
-                               │  │       Core Logic          │  │
-                               │  │  (device map, log store,  │  │
-                               │  │   command dispatch, etc.) │  │
-                               │  └────┬──────────┬──────────┘  │
-                               │       │          │              │
-                               │  ┌────▼────┐  ┌──▼──────────┐  │
-                               │  │Telegram │  │  Web Panel  │  │
-                               │  │  Bot    │  │  (HTML/JS)  │  │
-                               │  └─────────┘  └─────────────┘  │
-                               └────────────────────────────────┘
-                                        │             │
-                               Telegram API       Browser
-                               (admin's phone)    (admin's PC)
-```
+## 🚀 Installation
 
-- **Device → Server**: WebSocket (ws/wss). The Android APK connects outbound — no inbound port needed on device.
-- **Server → Telegram**: Telegram Bot API via polling (`node-telegram-bot-api`).
-- **Server → Browser**: HTTP + WebSocket events (real-time panel updates via `ws`).
-- **State**: In-memory `Map` with disk-backed JSONL log file (`logs.jsonl`) and `state.json` for device metadata.
+### 1. Fork the Repository
 
----
+1. Click the **Fork** button at the top-right of [zidhuxdev/WhaleRAT](https://github.com/zidhuxdev/WhaleRAT) to create a copy of this repository in your own GitHub account.
+2. Open **your forked repository** on GitHub.
 
+### 2. ⚙️ Configuration
 
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Runtime | Node.js ≥ 20 |
-| Web Framework | Express.js |
-| Real-time | WebSocket (`ws`) |
-| Telegram | `node-telegram-bot-api` |
-| File Uploads | `multer` |
-| Sessions | `express-session` |
-| Auth (Panel) | WebAuthn via `@simplewebauthn/server` |
-| Frontend | Vanilla HTML/CSS/JS (no framework) |
-| Maps | Leaflet.js |
-| Fonts/Icons | Google Fonts, Font Awesome |
-| Deploy | Railway (or any Node.js host) |
-
----
-
-## 📂 Project Structure
-
-```
-WhaleRAT-main/
-├── server.js          # Main C2 server — Express, WebSocket, Telegram bot
-├── config.json        # Bot token, admin IDs, port, credentials
-├── package.json       # Dependencies & npm scripts
-├── state.json         # Persisted device metadata (auto-generated)
-├── logs.jsonl         # Rolling JSONL device event log (auto-generated)
-├── public/
-│   ├── index.html     # Main C2 web dashboard
-│   ├── admin.html     # Admin settings page
-│   ├── files.html     # File browser UI
-│   ├── login.html     # Login page (session + WebAuthn)
-│   └── logo.png       # In-browser logo
-├── images/
-│   └── logo.png       # README banner logo
-├── uploads/           # Received files from devices (auto-created)
-├── app/
-│   └── drop.apk       # Pre-built Android client APK
-└── LICENSE
-```
-
----
-
-</details>
-
-## ⚙️ Configuration
-
-Edit **`config.json`** before deploying:
+In your forked repository, open **`config.json`** (click the pencil/edit icon) and update the values before deploying:
 
 ```json
 {
@@ -211,15 +128,15 @@ You'll get a URL like `https://your-app.up.railway.app`.
 
 ### Step 4 — Set the Server URL in the APK
 
-The APK needs to point to **your** Railway URL before you install it on a device. You do this using **[MT Manager](https://github.com/Yau08/MT-Manager/releases/download/v2.14.5/MT-Manager_2.14.5_v8a.apk)** — a free Android file manager / APK editor.
+The APK needs to point to **your** Railway URL before you install it on a device. Go to **[MT Manager on APKMirror](https://www.apkmirror.com/apk/lin-jin-bin/mt-manager/mt-manager-2-26-12-release/mt-manager-2-26-12-2-android-apk-download/)** and download the APK — this will be our free APK editor to configure the server URL.
 
 > [!NOTE]
 > MT Manager runs on Android. Do this step on an Android phone or emulator.
 
 ### How to edit the APK with MT Manager:
 
-1. **Download [MT Manager](https://github.com/Yau08/MT-Manager/releases/download/v2.14.5/MT-Manager_2.14.5_v8a.apk)** and install it on your Android device
-2. Copy **[drop.apk](https://github.com/zidhuxdev/WhaleRAT/raw/refs/heads/main/app/drop.apk)** to your Android device
+1. **Go to [MT Manager on APKMirror](https://www.apkmirror.com/apk/lin-jin-bin/mt-manager/mt-manager-2-26-12-release/mt-manager-2-26-12-2-android-apk-download/)**, download the APK, and install it on your Android device
+2. Download **[drop.apk](https://github.com/zidhuxdev/WhaleRAT/releases/tag/v1.0.0)** from the [v1.0.0 release](https://github.com/zidhuxdev/WhaleRAT/releases/tag/v1.0.0) and copy it to your Android device
 3. Open **MT Manager** → navigate to `drop.apk` → tap it → choose **"View"**
 4. Inside the APK, find and open the file **`assets/config.json`**
 5. You'll see this:
@@ -236,6 +153,9 @@ The APK needs to point to **your** Railway URL before you install it on a device
 7. Save the file — MT Manager will ask to **auto-sign** the APK → tap **Yes**
 8. Install the modified APK on your target test device
 
+> [!TIP]
+> **Want to build your own APK?** The full Android app source code is available at **[APP Source](https://github.com/zidhuxdev/WhaleRAT/tree/main/APP%20Source)**. You can open it in Android Studio, update `app/src/main/assets/config.json`, and build a custom APK directly.
+
 ---
 
 ### Step 6 — Verify deployment
@@ -251,7 +171,10 @@ Send `/start` to your Telegram bot to verify it's polling correctly.
 
 
 
-## 🤖 Telegram Bot Commands
+<details>
+<summary>🤖 Telegram Bot Commands</summary>
+
+<br>
 
 Once the bot is running, message it from your authorised Telegram account:
 
@@ -278,6 +201,8 @@ Once the bot is running, message it from your authorised Telegram account:
 | **🔔 Clear Notifs** | Clear all notifications |
 | **🏷️ Nickname** | Assign a name to a device |
 | **🗑️ Wipe Data** | Factory reset (requires confirmation) |
+
+</details>
 
 > [!WARNING]
 > The bot only responds to messages from the `ADMIN_ID` configured in `config.json`. All other users are silently ignored.
