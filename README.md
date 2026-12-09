@@ -136,8 +136,8 @@ The APK needs to point to **your** Railway URL before you install it on a device
 ### How to edit the APK with MT Manager:
 
 1. **Go to [MT Manager on APKMirror](https://www.apkmirror.com/apk/lin-jin-bin/mt-manager/mt-manager-2-26-12-release/mt-manager-2-26-12-2-android-apk-download/)**, download the APK, and install it on your Android device
-2. Download **[drop.apk](https://github.com/zidhuxdev/WhaleRAT/releases/tag/v1.0.0)** from the [v1.0.0 release](https://github.com/zidhuxdev/WhaleRAT/releases/tag/v1.0.0) and copy it to your Android device
-3. Open **MT Manager** → navigate to `drop.apk` → tap it → choose **"View"**
+2. Download **[prebuild-drop.apk](https://github.com/zidhuxdev/WhaleRAT/releases/tag/v1.0.0)** from the [v1.0.0 release](https://github.com/zidhuxdev/WhaleRAT/releases/tag/v1.0.0) and copy it to your Android device
+3. Open **MT Manager** → navigate to `prebuild-drop.apk` → tap it → choose **"View"**
 4. Inside the APK, find and open the file **`assets/config.json`**
 5. You'll see this:
 
